@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPL 4 | SMKN 1 CILEGON</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Outfit:wght@800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .memory-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-slideshow" id="bg-slideshow">
+        <div class="bg-overlay"></div>
+    </div>
+
+    <nav>
+        <a href="#hero" class="logo sticky-logo" style="text-decoration: none;">SOFTWARE <span
+                style="color: var(--primary);">ENGINEERING</span> 4</a>
+        <div class="nav-links" id="navLinks">
+            <a href="#hero" onclick="closeMenu()">Beranda</a>
+            <a href="#dashboard" onclick="closeMenu()">Informasi</a>
+            <a href="#memories" onclick="closeMenu()">Memori</a>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
+        <h1>RPL 4 <span style="color: var(--primary);">SMK NEGERI 1</span></h1>
+        <p>Rekayasa Perangkat Lunak 4 SMKN 1 Cilegon. Kreatif, Inovatif, dan Berintegritas. Generasi masa depan di
+            industri teknologi.</p>
+        <div class="scroll-indicator">
+            <span style="opacity: 0.6;">SCROLL</span>
+            <div class="mouse"></div>
+        </div>
+    </header>
+
+    <!-- MEGA DASHBOARD (Pusat Kendali RPL 4) -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="section-title">
+            <h2>PUSAT INFORMASI</h2>
+
+            <!-- Tab Switcher Navigation -->
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('warta-content')"><i class="fas fa-bullhorn"></i>
+                    Info</button>
+                <button class="tab-btn" onclick="switchTab('siswa-content')"><i class="fas fa-users"></i> Siswa</button>
+                <button class="tab-btn" onclick="switchTab('jadwal-content')"><i class="fas fa-calendar-alt"></i>
+                    Jadwal</button>
+                <button class="tab-btn" onclick="switchTab('profil-content')"><i class="fas fa-info-circle"></i> Tentang
+                    Kelas</button>
+            </div>
+        </div>
+
+        <div class="dashboard-inner">
+            <!-- TAB 1: WARTA KELAS (Firebase) -->
+            <div id="warta-content" class="tab-content active">
+                <div class="info-container">
+                    <div class="info-card">
+                        <div class="info-header">
+                            <div class="info-tag today">TERBARU</div>
+                            <div class="info-date" id="info-time"><i class="far fa-clock"></i> Sinkronisasi...</div>
+                        </div>
+                        <div class="info-content">
+                            <h3>Pengumuman Kelas</h3>
+                            <p id="info-desc">Menghubungkan ke pusat data...</p>
+                            <ul class="info-list" id="info-list">
+                                <li><i class="fas fa-spinner fa-spin"></i> Mencari update...</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: DAFTAR SISWA -->
+            <div id="siswa-content" class="tab-content">
+                <div class="walas-featured-container">
+                    <div class="walas-card-v2">
+                        <div class="walas-img-wrapper">
+                            <img src="img/siswa/bu lina.jpeg" alt="Bu Lina Chaniago">
+                            <span class="walas-tag">WALI KELAS</span>
+                        </div>
+                        <div class="walas-name">
+                            <h3>Bu Lina Chaniago</h3>
+                            <p>Pembimbing & Ibu Kami XI RPL 4</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="student-grid" id="student-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div id="jadwal-content" class="tab-content">
+                <div class="jadwal-grid">
+                    <div class="jadwal-card">
+                        <h3>SENIN</h3>
+                        <ul>
+                            <li><span>07:00 - 08:00</span> Upacara</li>
+                            <li><span>08:00 - 09:55</span> KK - Pak Muhabat</li>
+                            <li><span>09:55 - 12:00</span> MTK - Miss Devin</li>
+                            <li><span>13:00 - 14:25</span> P. Pancasila - Bu Yayuk</li>
+                            <li><span>14:25 - 15:50</span> KK - Pak Lukman</li>
+                        </ul>
+                    </div>
+                    <div class="jadwal-card">
+                        <h3>SELASA</h3>
+                        <ul>
+                            <li><span>07:30 - 12:00</span> KK (BASDAT) - Bu Vina</li>
+                            <li><span>13:00 - 13:45</span> BK - Bu Lina</li>
+                            <li><span>13:45 - 15:10</span> Sejarah - Bu Ayu</li>
+                        </ul>
+                    </div>
+                    <div class="jadwal-card">
+                        <h3>RABU</h3>
+                        <ul>
+                            <li><span>07:30 - 09:40</span> KK (PEMWEB) - Pak Danang</li>
+                            <li><span>09:40 - 12:00</span> PAI - Bu Dewi</li>
+                            <li><span>13:00 - 15:50</span> KK (PBTGM) - Pak Lukman</li>
+                        </ul>
+                    </div>
+                    <div class="jadwal-card">
+                        <h3>KAMIS</h3>
+                        <ul>
+                            <li><span>07:30 - 08:55</span> PJOK - Pak Rizki</li>
+                            <li><span>08:55 - 11:20</span> B.Indonesia - Bu Eni</li>
+                            <li><span>11:20 - 14:25</span> PKK - Bu Ria Z</li>
+                            <li><span>14:25 - 15:50</span> KK (PKK) - Pak Andri</li>
+                        </ul>
+                    </div>
+                    <div class="jadwal-card">
+                        <h3>JUMAT</h3>
+                        <ul>
+                            <li><span>07:00 - 08:00</span> Rojali</li>
+                            <li><span>08:00 - 10:50</span> B.Inggris - Miss Vika</li>
+                            <li><span>10:50 - 15:30</span> Mapil - Pak Husni</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: PROFIL KELAS -->
+            <div id="profil-content" class="tab-content">
+                <div style="max-width: 900px; margin: 40px auto; text-align: center;">
+                    <p
+                        style="font-size: 1.4rem; color: #fff; line-height: 1.8; text-shadow: 0 2px 15px rgba(0,0,0,0.6); font-weight: 500;">
+                        RPL 4 adalah keluarga besar pengembang perangkat lunak masa depan SMKN 1 Cilegon.
+                        Kami bertekad menjadi generasi yang kompeten, berintegritas, dan siap bersaing di kancah global.
+                        "Coding with Heart, Building the Future"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redundant sections removed (Unified into #dashboard) -->
+
+
+    <section id="memories">
+        <div class="section-title">
+            <h2>PETA PERJALANAN</h2>
+            <p style="color: var(--text-muted); margin-top: 10px;">Kumpulan cerita dan memori tak terlupakan</p>
+            <div class="underline"></div>
+        </div>
+        <div class="timeline" id="timeline-container">
+            <!-- Timeline items will be populated by JS -->
+        </div>
+    </section>
+
+    <footer
+        style="padding: 80px 40px; text-align: center; border-top: 1px solid var(--glass-border); margin-top: 100px; background: rgba(0,0,0,0.5); backdrop-filter: blur(10px);">
+        <div class="social-links" style="margin-bottom: 30px;">
+            <a href="https://www.instagram.com/xi.rplfour?igsh=MTZjM2twdWEwaG42OA==" class="social-icon ig"
+                aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@erpeel4_" class="social-icon tt" aria-label="TikTok"><i
+                    class="fab fa-tiktok"></i></a>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.95rem; letter-spacing: 2px; font-weight: 500;">&copy; RPL 4
+            SMKN 1 CILEGON.
+            2024-2027</p>
+        <p style="color: rgba(255,255,255,0.2); font-size: 0.7rem; margin-top: 15px; letter-spacing: 1px;">Coding with
+            Heart, Building the Future</p>
+    </footer>
+
+    <!-- Firebase SDK (Version Compat biar gampang pakenya di HTML polos) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
